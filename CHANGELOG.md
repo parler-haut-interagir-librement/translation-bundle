@@ -1,8 +1,19 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/translation-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.2.2-alpha - 2026-12-08
+
+### Fixed
+
+- The moments of the segments, the comments and the translation memory are stored in UTC (`datetime_utc_immutable`) and
+  read back as the same instant: with `datetime_immutable` the wall time was kept and reread in the default timezone of
+  PHP, so a moment taken in UTC came back hours off wherever that timezone is not UTC. The column stays a `DATETIME`;
+  rows written before, by an application whose timezone is not UTC, hold its local time and are now read as UTC.
 
 ## 0.2.1-alpha - 2026-11-25
 
