@@ -1,5 +1,7 @@
-<!-- phil-dev source-sha256=d8d4f58a4bb1869e1e2746eebedea1c38367260fb131093308a371858946adf7 -->
+<!-- phil-dev source-sha256=e6e4fa194618309b05cda9aadfd91d853f6cc02efa37318a8a3bb42c98cf8d1e -->
 # phil/translation-bundle
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/translation-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/translation-bundle)
 
 **Un écran de traduction pour Symfony : des segments qui survivent aux modifications, une mémoire qui se souvient, un
 glossaire qui vérifie.**
@@ -97,7 +99,7 @@ $french = $translations->translated('article:42', $article->content(), LanguageT
 
 ## Prérequis
 
-PHP 8.5 ou plus récent, Symfony 8.2, Doctrine ORM 3.7, Twig 3.21, `phil/translation-memory` et `phil/ujo`.
+PHP 8.5 ou plus récent, Symfony 8.2.2, Doctrine ORM 3.7, Twig 3.32.1, `phil/translation-memory` et `phil/ujo`.
 
 ## Contribuer
 

@@ -1,5 +1,7 @@
 # phil/translation-bundle
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/translation-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/translation-bundle)
+
 **A translation screen for Symfony: segments that survive edits, a memory that remembers, a glossary that checks.**
 
 phil/translation-bundle brings `phil/translation-memory` into a Symfony application. A document written in blocks — a
@@ -93,7 +95,7 @@ $french = $translations->translated('article:42', $article->content(), LanguageT
 
 ## Requirements
 
-PHP 8.5 or later, Symfony 8.2, Doctrine ORM 3.7, Twig 3.21, `phil/translation-memory` and `phil/ujo`.
+PHP 8.5 or later, Symfony 8.2.2, Doctrine ORM 3.7, Twig 3.32.1, `phil/translation-memory` and `phil/ujo`.
 
 ## Contributing
 

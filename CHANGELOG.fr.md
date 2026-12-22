@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=78be2c7b90ee9aeb5952b03b848149126025ef80f6065fb5fbf2e9ea7f485abf -->
+<!-- phil-dev source-sha256=3b3d606374a8d603018e711522275b224f63b33ecb566c34528c7072d3ef6037 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `phil/translation-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.6-alpha - 2026-12-22
+
+### Modifié
+
+- Exige `phil/ujo` 0.3, la version mineure publiée le 2026-12-18, et aucune plus ancienne.
+
+### Sécurité
+
+- Exige `twig/twig` 3.32.1 : la version de sécurité de Twig du 2026-12-21 corrige les avis sur les versions antérieures,
+  qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé), `CVE-2026-156288`, `CVE-2026-156285` et
+  `CVE-2026-156286`.
 
 ## 0.2.5-alpha - 2026-12-16
 
