@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=3b3d606374a8d603018e711522275b224f63b33ecb566c34528c7072d3ef6037 -->
+<!-- phil-dev source-sha256=a348457b963813d3bfc5a19c9165884c8ce319b20d28fc345fe0942c6d2c59be -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,42 @@
 Tous les changements notables de `phil/translation-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2026-12-26
+
+Le [guide de mise à niveau](UPGRADE.fr.md) dit ce qu'une application en fait.
+
+### Ajouté
+
+- Les conflits d'une importation XLIFF se règlent à l'écran : le rapport montre les deux textes de chacun, avec un choix
+  explicite, envoyé à la nouvelle route `phil_translation_resolve`. Dans le code, `Translations::pending()` et
+  `Translations::resolve()`, avec l'énumération `ConflictChoice`.
+- `Translations::review()` et `Translations::confirm()` prennent un `ShownSegment`, ce que la personne a lu ; quand la
+  source ou la cible enregistrée est une autre, elles lancent `SegmentChanged` et ne changent rien.
+
+### Modifié
+
+- Les formulaires des segments portent `shown_source` et `shown_target`, que « Review » et « Still right » exigent. Une
+  application qui remplace `translate.html.twig` les ajoute.
+- Accepte `phil/ujo` 0.4, la version mineure qu'ouvre sa branche principale, ainsi que 0.3.
+
+### Corrigé
+
+- « Review » et « Still right » approuvaient la cible enregistrée, quoi que l'écran ait montré : un texte tapé et pas
+  enregistré était perdu et l'ancien marqué comme révisé, et une cible ou une source changée par quelqu'un d'autre était
+  approuvée sans avoir été lue. Ils répondent maintenant `409`, n'approuvent rien, et montrent de nouveau la page avec le
+  texte tapé.
+- Importer un ancien fichier XLIFF remettait ses cibles par-dessus les corrections faites depuis l'exportation, même
+  révisées, et la mémoire de traduction les apprenait. La version du site reste maintenant, la mémoire n'apprend rien, et
+  l'unité est un conflit.
+
+### Sécurité
+
+- Exige au moins `phil/translation-memory` 0.2.0-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+- Un fichier XLIFF ou TBX téléversé de 10 Mio pouvait contenir des millions de nœuds XML, et prendre des gigaoctets de
+  mémoire une fois son arbre construit. Les deux écrans d'importation refusent maintenant plus de 1 000 000 de nœuds
+  (`Translations::MAX_FILE_NODES`) avec `422`, avant que l'arbre soit construit (audit P-89).
 
 ## 0.2.6-alpha - 2026-12-22
 
