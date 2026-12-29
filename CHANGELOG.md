@@ -6,6 +6,34 @@ All notable changes to `phil/translation-bundle` will be documented in this file
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.4.0-alpha - 2026-12-29
+
+The [upgrade guide](UPGRADE.md) says what an application does about it.
+
+### Added
+
+- `Translations::translate()`, `suggest()` and `clear()` take a `ShownSegment` too, as `review()` does.
+- `LockingSegmentRepository`: a store that holds a row while it is changed. `DoctrineSegmentRepository` is one. A store
+  of your own that is not one works as before, and two decisions made at the same moment may both be accepted.
+
+### Changed
+
+- The table `phil_translation_segment` has a new column, `proposed`: generate and run a migration.
+- Requires `phil/translation-memory` 0.3, whose matches lose score when their translation was not reviewed. With the
+  store `memory`, a suggestion learnt from an unreviewed segment is shown 5 points lower; the Doctrine store does not
+  keep the reliability of a unit yet, and its scores are unchanged.
+
+### Fixed
+
+- A proposal of the memory, of a machine or of a person, never accepted, was published as translated when its source
+  changed and came back to its first text. It comes back as `suggested`.
+- A decision is compared with the row as it is in the database, held until it is written. It was compared with what the
+  request had read before: a text saved in between by someone else could be marked as reviewed unread, or lost.
+- The pages have no inline style any more, which a strict content security policy refused: their look comes from
+  `public/translation.css`, which `assets:install` publishes.
+- The pages follow the dark theme of the reader, and a long address breaks instead of widening a page of 320 pixels.
+- A wide table scrolls in its own frame, which the keyboard reaches, instead of widening the page.
+
 ## 0.3.0-alpha - 2026-12-26
 
 The [upgrade guide](UPGRADE.md) says what an application does about it.

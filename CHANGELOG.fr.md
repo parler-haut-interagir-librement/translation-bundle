@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=a348457b963813d3bfc5a19c9165884c8ce319b20d28fc345fe0942c6d2c59be -->
+<!-- phil-dev source-sha256=fabc56958ac90342cf20feefbeec5c4ef08345900d5ed21001e63eb5c06ccfa9 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,37 @@
 Tous les changements notables de `phil/translation-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.0-alpha - 2026-12-29
+
+Le [guide de mise à niveau](UPGRADE.fr.md) dit ce qu'une application en fait.
+
+### Ajouté
+
+- `Translations::translate()`, `suggest()` et `clear()` prennent aussi un `ShownSegment`, comme `review()`.
+- `LockingSegmentRepository` : un stockage qui retient une ligne pendant qu'elle est changée. `DoctrineSegmentRepository`
+  en est un. Un stockage à vous qui n'en est pas un fonctionne comme avant, et deux décisions prises au même moment
+  peuvent être acceptées toutes les deux.
+
+### Modifié
+
+- La table `phil_translation_segment` a une nouvelle colonne, `proposed` : générez et exécutez une migration.
+- Exige `phil/translation-memory` 0.3, dont les correspondances perdent du score quand leur traduction n'a pas été
+  révisée. Avec le stockage `memory`, une suggestion apprise d'un segment non révisé s'affiche 5 points plus bas ; le
+  stockage Doctrine ne garde pas encore la fiabilité d'une unité, et ses scores sont inchangés.
+
+### Corrigé
+
+- Une proposition de la mémoire, d'une machine ou d'une personne, jamais acceptée, était publiée comme traduite quand sa
+  source changeait puis revenait à son premier texte. Elle redevient `suggested`.
+- Une décision est comparée à la ligne telle qu'elle est dans la base, retenue jusqu'à ce qu'elle soit écrite. Elle
+  l'était à ce que la requête avait lu avant : un texte enregistré entre-temps par quelqu'un d'autre pouvait être marqué
+  révisé sans avoir été lu, ou perdu.
+- Les pages n'ont plus de style écrit dans leur code, qu'une politique de sécurité du contenu stricte refusait : leur
+  apparence vient de `public/translation.css`, que `assets:install` publie.
+- Les pages suivent le thème sombre de la personne, et une longue adresse se coupe au lieu d'élargir une page de 320
+  pixels.
+- Un tableau large défile dans son propre cadre, que le clavier atteint, au lieu d'élargir la page.
 
 ## 0.3.0-alpha - 2026-12-26
 
