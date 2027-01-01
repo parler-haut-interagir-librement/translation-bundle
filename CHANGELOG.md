@@ -6,6 +6,18 @@ All notable changes to `phil/translation-bundle` will be documented in this file
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.4.1-alpha - 2027-01-01
+
+### Changed
+
+- Accepts `phil/translation-memory` 0.4, the minor version its main branch opens, as well as 0.3: the prices, currencies
+  and percentages that differ from the source are reported with the other checks.
+
+### Fixed
+
+- A translation whose origin is longer than 255 characters, which an imported TMX file may hold, is refused by an
+  `InvalidRecord` before the database.
+
 ## 0.4.0-alpha - 2026-12-29
 
 The [upgrade guide](UPGRADE.md) says what an application does about it.

@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=fabc56958ac90342cf20feefbeec5c4ef08345900d5ed21001e63eb5c06ccfa9 -->
+<!-- phil-dev source-sha256=506cab24ee24ec157c7d1e8abbc2e327a8c76122de5dd3d8563d5043075adee1 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `phil/translation-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.1-alpha - 2027-01-01
+
+### Modifié
+
+- Accepte `phil/translation-memory` 0.4, la version mineure qu'ouvre sa branche principale, ainsi que 0.3 : les prix, les
+  devises et les pourcentages qui diffèrent de la source sont signalés avec les autres contrôles.
+
+### Corrigé
+
+- Une traduction dont l'origine dépasse 255 caractères, ce qu'un fichier TMX importé peut contenir, est refusée par un
+  `InvalidRecord` avant la base.
 
 ## 0.4.0-alpha - 2026-12-29
 
